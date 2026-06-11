@@ -1468,11 +1468,11 @@ void arrangeWindowsX11(HWND* windows, int count) {
     }
 
     for (size_t i = 0; i < windowList.size(); i++) {
-        WId target = windowList[i]->window()->winId();
-        if (target != storedWindowOrder[i]) {
+        int targetId = windowList[i]->customId;
+        if ((int)(intptr_t)storedWindowOrder[i] != targetId) {
             hasChanged = true;
         }
-        storedWindowOrder[i] = target;
+        storedWindowOrder[i] = (WId)(intptr_t)targetId;
     }
 
     if (!hasChanged && framesSinceReorder < 30) {
